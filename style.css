@@ -1,0 +1,79 @@
+:root{
+    --font: 'times new roman', sans-serif;
+    --bg-color: #f4f4f9;
+    --color: #333;
+}
+
+body{
+    font-family: var(--font);
+    background-color: var(--bg-color);
+    color: var(--color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 900px;
+}
+
+.quiz {
+    background-color: var(--bg-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.timer {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.question {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option {
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.option:hover {
+    background-color: #007bff;
+    color: #fff;;
+}
+
+.result {
+    font-size: 24px;
+    color: #4caf50;
+    display: none;
+}
+
+.reset-btn {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    display: none;
+}
+
+.reset-btn:hover {
+    background-color: #0056b3;
+}
