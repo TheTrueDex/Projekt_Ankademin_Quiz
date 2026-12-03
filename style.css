@@ -1,10 +1,24 @@
 :root{
     --font: 'times new roman', sans-serif;
+    --transition: 0.3s;
+    --font-weight-bold: bold;
     --bg-color: #f4f4f9;
     --color: #333;
+    --border-color: #ccc;
+    --white: #fff;
+    --primary: #007bff;
+    --primary-hover: #0056b3;
+    --green: #4caf50;
+    --red: #e53935;
+    --orange: #ff9800;
 }
 
-body{
+body.dark-mode {
+    --bg-color: #1e1e24;
+    --color: #f1f1f1;
+}
+
+body {
     font-family: var(--font);
     background-color: var(--bg-color);
     color: var(--color);
