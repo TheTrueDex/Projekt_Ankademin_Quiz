@@ -41,6 +41,17 @@ body {
     box-sizing: border-box;
 }
 
+.theme-btn {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 10px;
+    background: transparent;
+    color: var(--color);
+    border: 2px solid var(--border-color);
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
 .timer {
     font-size: 19px;
     margin-bottom: 20px;
@@ -59,26 +70,66 @@ body {
 
 .option {
     padding: 10px;
-    border: 2px solid #ccc;
+    border: 2px solid var(--border-color);
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.3s, color 0.3s;
+    background-color: transparent;
+    color: var(--color);
+    font-family: inherit;
+    font-size: 18px;
+    transition: background-color var(--transition), color var(--transition);
 }
 
-.option:hover {
-    background-color: #007bff;
-    color: #fff;;
+.option:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.option.correct {
+    background-color: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+.option.wrong {
+    background-color: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+.feedback {
+    min-height: 28px;
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+}
+
+.feedback.good {
+    color: var(--green);
+}
+
+.feedback.bad {
+    color: var(--red);
 }
 
 .result {
     font-size: 24px;
-    color: #4caf50;
     display: none;
 }
 
-.reset-btn {
-    background-color: #007bff;
-    color: #fff;
+.result.text {
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    margin-top: 10px;
+}
+
+.reset-btn, .next-btn {
+    background-color: var(--primary);
+    color: var(--white);
     border: none;
     padding: 10px 20px;
     font-size: 16px;
@@ -88,6 +139,6 @@ body {
     display: none;
 }
 
-.reset-btn:hover {
+.reset-btn:hover, .next-btn:hover {
     background-color: #0056b3;
 }
