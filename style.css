@@ -121,10 +121,20 @@ body {
     display: none;
 }
 
-.result.text {
+.result-text {
     font-size: 32px;
     font-weight: var(--font-weight-bold);
     margin-top: 10px;
+}
+
+.result.Fail {
+    color: var(--red);
+}
+.result.Ok {
+    color: var(--orange);
+}
+.result.Great {
+    color: var(--green);
 }
 
 .reset-btn, .next-btn {
