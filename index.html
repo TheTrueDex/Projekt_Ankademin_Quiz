@@ -9,16 +9,56 @@
 </head>
 <body>
     <div class="quiz">
-        <div class="theme-btn">Dark mode</div>
-        <div class="timer">Time left: <span id="time">30</span> seconds</div>
-        <div class="question">Question will appear here</div>
-        <div class="options"></div>
-        <div class="feedback"></div>
-        <div class="next-btn">Next Question</div>
-        <div class="result">your score: <span id="score">0</span> / <span id="total">0</span>
-            <div class="result-text"></div>
+        <button class="customize-btn">Customize</button>
+        <div class="customization-panel" hidden>
+            <label>Dark mode <input type="checkbox" id="dark-toggle"></label>
+
+            <label>Accent Color <input type="color" id="accent-color" value="#007bff"></label>
+
+            <label>Fonts
+                <select id="font-select">
+                    <option value="'times new roman', sans-serif">Times New Roman</option>
+                    <option value="Arial, sans-serif">Arial</option>
+                    <option value="Georgia, serif">Georgia</option>
+                    <option value="Verdana, sans-serif">Verdana</option>
+                    <option value="'Courier New', monospace">Courier New</option>
+                    <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                </select>
+            </label>
+
+            <label> Text Size
+                <select id="text-size">
+                    <option value="0.9x">Small</option>
+                    <option value="1">Medium</option>
+                    <option value="1.2">Large</option>
+                </select>
+            </label>
+
+            <button class="custom-reset">Reset to default</button>
         </div>
-        <button class="reset-btn">Restart Quiz</button>
+
+        <div class="start">
+            <h1>Choose a quiz</h1>
+            <div class="options topic-list"></div>
+        </div>
+
+        <div class="game" hidden>
+            <div class="timer">Time left: <span id="time">30</span> seconds</div>
+            <div class="question">Question will appear here</div>
+            <div class="options"></div>
+            <div class="feedback"></div>
+            <button class="submit-btn">Submit Answer</button>
+            <button class="next-btn">Next Question</button>
+        </div>
+
+        <div class="result" hidden>
+            your score: <span id="score">0</span> / <span id="total">0</span>
+            <div class="result-text"></div>
+            <div class="high-score"></div>
+            <ul class="review"></ul>
+            <button class="reset-btn">Restart Quiz</button>
+            <button class="menu-btn">Change Quiz</button>
+        </div>
     </div>
     
 </body>
