@@ -1,139 +1,209 @@
-const quizDataMovies = [
-    {
-        question: "In The Matrix, Neo takes the red pill.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "The head of a horse is front-and-center in an infamous scene from The Godfather.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "Tom Hanks scored his first Academy Award nomination for Big.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "Henry Fonda played Juror Number 8 in 12 Angry Men.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "Bill Murray plays himself in Zombieland.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "Titanic (1997) was directed by Steven Spielberg.",
-        options: ["True", "False"],
-        answer: "False"
-    },
-    {
-        question: "Jurassic Park is based on a novel by Michael Crichton.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "Christopher Nolan directed Inception.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "Leonardo DiCaprio won his first Oscar for Titanic.",
-        options: ["True", "False"],
-        answer: "False"
-    },
-    {
-        question: "The Lion King (1994) is a live-action film.",
-        options: ["True", "False"],
-        answer: "False"
-    },
-    {
-        question: "In The Empire Strikes Back, Darth Vader reveals he is Luke's father.",
-        options: ["True", "False"],
-        answer: "True"
-    },
-    {
-        question: "The Godfather was directed by Martin Scorsese.",
-        options: ["True", "False"],
-        answer: "False"
-    },
-]
+// helpers that build the questions, so the answer options aren't repeated for every question
+const tf = (question, answer) => ({ question, type: `tf`, options: [`True`, `False`], answer: [answer] });
+const mc = (question, options, answer) => ({ question, type: `mc`, options, answer: [answer] });
+const multi = (question, options, answer) => ({ question, type: `multi`, options, answer });
 
+const quizTopics = {
+    Movies: [
+        tf(`In The Matrix, Neo takes the red pill.`, `True`),
+        tf(`The head of a horse is front-and-center in an infamous scene from The Godfather.`, `True`),
+        tf(`Henry Fonda played Juror Number 8 in 12 Angry Men.`, `True`),
+        tf(`Bill Murray plays himself in Zombieland.`, `True`),
+        tf(`Titanic (1997) was directed by Steven Spielberg.`, `False`),
+        tf(`The Lion King (1994) is a live-action film.`, `False`),
+        mc(`Which film gave Tom Hanks his first Academy Award nomination?`, [`Big`, `Cast Away`, `Forrest Gump`, `Philadelphia`], `Big`),
+        mc(`Who directed Inception?`, [`Christopher Nolan`, `Steven Spielberg`, `James Cameron`, `Ridley Scott`], `Christopher Nolan`),
+        mc(`Jurassic Park is based on a novel by which author?`, [`Stephen King`, `Michael Crichton`, `Dan Brown`, `Isaac Asimov`], `Michael Crichton`),
+        multi(`Which of these films were directed by Christopher Nolan?`, [`Interstellar`, `Gladiator`, `The Dark Knight`, `Inception`], [`Interstellar`, `The Dark Knight`, `Inception`]),
+        multi(`Which of these are Star Wars films?`, [`Return of the Jedi`, `Blade Runner`, `The Empire Strikes Back`, `Alien`], [`Return of the Jedi`, `The Empire Strikes Back`]),
+        multi(`Which of these won the Academy Award for Best Picture?`, [`The Godfather`, `Inception`, `Forrest Gump`, `Titanic`], [`The Godfather`, `Forrest Gump`, `Titanic`]),
+    ],
+    Geography: [
+        tf(`Stockholm is the capital of Sweden.`, `True`),
+        tf(`The Sahara Desert is located in Asia.`, `False`),
+        tf(`Mount Everest is located in the Alps.`, `False`),
+        tf(`Australia is both a country and a continent.`, `True`),
+        mc(`Which is the largest ocean?`, [`Atlantic`, `Pacific`, `Indian`, `Arctic`], `Pacific`),
+        mc(`What is the capital of Canada?`, [`Toronto`, `Ottawa`, `Vancouver`, `Montreal`], `Ottawa`),
+        mc(`Which is the largest country by area?`, [`Canada`, `China`, `Russia`, `United States`], `Russia`),
+        multi(`Which of these are Nordic countries?`, [`Sweden`, `Spain`, `Norway`, `Finland`], [`Sweden`, `Norway`, `Finland`]),
+        multi(`Which of these countries are landlocked?`, [`Austria`, `Portugal`, `Switzerland`, `Norway`], [`Austria`, `Switzerland`]),
+        multi(`Which of these are capital cities?`, [`Paris`, `Sydney`, `Madrid`, `Toronto`], [`Paris`, `Madrid`]),
+    ],
+
+    //games
+
+    //anime
+};
+
+let quizData = [];
+let currentTopic = ``;
 let currentQuestion = 0;
 let score = 0;
+let results = [];
 let timeLeft = 30;
 let timerInterval;
+
 const timeEl = document.getElementById(`time`);
 const scoreEl = document.getElementById(`score`);
 const totalEl = document.getElementById(`total`);
+const startEl = document.querySelector(`.start`);
+const gameEl = document.querySelector(`.game`);
+const topicListEl = document.querySelector(`.topic-list`);
 const questionEl = document.querySelector(`.question`);
-const optionsEl = document.querySelector(`.options`);
+const optionsEl = document.querySelector(`.game .options`);
 const feedbackEl = document.querySelector(`.feedback`);
+const submitBtn = document.querySelector(`.submit-btn`);
 const nextBtn = document.querySelector(`.next-btn`);
 const resultEl = document.querySelector(`.result`);
 const resultTextEl = document.querySelector(`.result-text`);
+const highScoreEl = document.querySelector(`.high-score`);
+const reviewEl = document.querySelector(`.review`);
 const resetBtn = document.querySelector(`.reset-btn`);
-const themebtn = document.querySelector(`.theme-btn`);
+const menuBtn = document.querySelector(`.menu-btn`);
+const customizeBtn = document.querySelector(`.customize-btn`);
+const panelEl = document.querySelector(`.customize-panel`);
+const darkToggle = document.getElementById(`dark-toggle`);
+const accentInput = document.getElementById(`accent-color`);
+const fontSelect = document.getElementById(`font-select`);
+const sizeSelect = document.getElementById(`size-select`);
+const customResetBtn = document.querySelector(`.custom-reset`);
 
-totalEl.textContent = quizDataMovies.length;
+function showScreen(screen) {
+    [startEl, gameEl, resultEl].forEach(el => el.hidden = el !== screen);
+}
+
+function shuffle(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function getHighScores() {
+    try {
+        return JSON.parse(localStorage.getItem(`quizHighScores`)) || {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function saveHighScore(topic, value) {
+    const scores = getHighScores();
+    if (value <= (scores[topic] || 0)) return false;
+    scores[topic] = value;
+    try {
+        localStorage.setItem(`quizHighScores`, JSON.stringify(scores));
+    } catch (e) {}
+    return true;
+}
+
+function showTopics() {
+    const scores = getHighScores();
+    topicListEl.innerHTML = "";
+    Object.keys(quizTopics).forEach(topic => {
+        const best = scores[topic] === undefined
+            ? `no score yet`
+            : `best: ${scores[topic]} / ${quizTopics[topic].length}`;
+        const button = document.createElement(`button`);
+        button.classList.add(`option`);
+        button.textContent = `${topic} (${best})`;
+        button.onclick = () => startQuiz(topic);
+        topicListEl.appendChild(button);
+    });
+
+    showScreen(startEl);
+}
+
+function startQuiz(topic) {
+    currentTopic = topic;
+    quizData = shuffle(quizTopics[topic]);
+    currentQuestion = 0;
+    score = 0;
+    results = [];
+    totalEl.textContent = quizData.length;
+    showScreen(gameEl);
+    loadQuestion();
+}
+
+function createOption(option, isMulti) {
+    const element = document.createElement(isMulti ? `label` : `button`);
+    element.classList.add(`option`);
+    element.dataset.value = option;
+
+    if (isMulti) {
+        const checkbox = document.createElement(`input`);
+        checkbox.type = `checkbox`;
+        checkbox.value = option;
+        element.append(checkbox, option);
+    } else {
+        element.textContent = option;
+        element.onclick = () => cheackAnswer([option]);
+    }
+    return element;
+}
+
+function getSelected() {
+    return [...optionsEl.querySelectorAll(`input:checked`)].map(input => input.value);
+}
 
 function loadQuestion() {
-    if (currentQuestion >= quizDataMovies.length) {
+    if (currentQuestion >= quizData.length) {
         endQuiz();
         return;
     }
-
     clearInterval(timerInterval);
     timeLeft = 30;
     timeEl.textContent = timeLeft;
     startTimer();
-
     feedbackEl.textContent = "";
     feedbackEl.className = `feedback`;
-    nextBtn.style.display = `none`;
-
-    const currentQuiz = quizDataMovies[currentQuestion];
-    questionEl.textContent = currentQuiz.question;
+    nextBtn.hidden = true;
+    const currentQuiz = quizData[currentQuestion];
+    const isMulti = currentQuiz.type === `multi`;
+    submitBtn.hidden = !isMulti;
+    questionEl.textContent = isMulti
+        ? `${currentQuiz.question} (select all that apply)`
+        : currentQuiz.question;
     optionsEl.innerHTML = "";
-
     currentQuiz.options.forEach(option => {
-        const button = document.createElement(`button`);
-        button.classList.add(`option`);
-        button.textContent = option;
-        button.onclick = () => cheackAnswer(option, button);
-        optionsEl.appendChild(button);
+        optionsEl.appendChild(createOption(option, isMulti));
     });
 }
-
-function cheackAnswer(selectedOption, clickedButton) {
+function cheackAnswer(selected) {
     clearInterval(timerInterval);
-    const correctAnswer = quizDataMovies[currentQuestion].answer;
-
-    if (selectedOption === correctAnswer) {
+    const currentQuiz = quizData[currentQuestion];
+    const correctAnswer = currentQuiz.answer;
+    const isCorrect = selected.length === correctAnswer.length
+        && selected.every(item => correctAnswer.includes(item));
+    if (isCorrect) {
         score++;
         feedbackEl.textContent = "Correct!";
         feedbackEl.className = `feedback good`;
     } else {
-        feedbackEl.textContent = `Wrong! The correct answer is: ${correctAnswer}`;
+        const prefix = selected.length ? `Wrong!` : `No answer!`;
+        feedbackEl.textContent = `${prefix} The correct answer is: ${correctAnswer.join(`, `)}`;
         feedbackEl.className = `feedback bad`;
     }
-
-    optionsEl.querySelectorAll(`.option`).forEach(button => {
-        button.disabled = true;
-        if (button.textContent === correctAnswer) {
-            button.classList.add(`correct`);
-        } else if (button === clickedButton) {
-            button.classList.add(`wrong`);
+    results.push({ question: currentQuiz.question, selected, correctAnswer, isCorrect });
+    optionsEl.querySelectorAll(`.option`).forEach(element => {
+        element.classList.add(`locked`);
+        (element.querySelector(`input`) || element).disabled = true;
+        if (correctAnswer.includes(element.dataset.value)) {
+            element.classList.add(`correct`);
+        } else if (selected.includes(element.dataset.value)) {
+            element.classList.add(`wrong`);
         }
     });
-
-    const isLast = currentQuestion === quizDataMovies.length - 1;
+    const isLast = currentQuestion === quizData.length - 1;
     nextBtn.textContent = isLast ? `See Results` : `Next Question`;
-    nextBtn.style.display = `block`;
+    submitBtn.hidden = true;
+    nextBtn.hidden = false;
 }
 
+submitBtn.addEventListener(`click`, () => cheackAnswer(getSelected()));
 nextBtn.addEventListener(`click`, () => {
     currentQuestion++;
     loadQuestion();
@@ -144,51 +214,93 @@ function startTimer() {
         timeLeft--;
         timeEl.textContent = timeLeft;
         if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            endQuiz();
+            cheackAnswer(getSelected());
         }
     }, 1000);
 }
 
+function showReview() {
+    reviewEl.innerHTML = "";
+    results.forEach(result => {
+        const item = document.createElement(`li`);
+        item.classList.add(result.isCorrect ? `right` : `incorrect`);
+        const yourAnswer = result.selected.length ? result.selected.join(`, `) : `no answer`;
+        let text = `${result.isCorrect ? `✔` : `✘`} ${result.question}\nYour answer: ${yourAnswer}`;
+        if (!result.isCorrect) {
+            text += `\nCorrect answer: ${result.correctAnswer.join(`, `)}`;
+        }
+        item.textContent = text;
+        reviewEl.appendChild(item);
+    });
+}
+
 function endQuiz() {
     clearInterval(timerInterval);
-    questionEl.style.display = `none`;
-    optionsEl.style.display = `none`;
-    feedbackEl.style.display = ``;
-    nextBtn.style.display = `none`;
-    resultEl.style.display = `block`;
+    showScreen(resultEl);
     scoreEl.textContent = score;
-    resetBtn.style.display = `block`;
-
-    const percentage = (score / quizDataMovies.length) * 100;
+    const percentage = (score / quizData.length) * 100;
     resultEl.classList.remove(`fail`, `Ok`, `Great`);
     if (percentage < 50) {
         resultEl.classList.add(`fail`);
         resultTextEl.textContent = `Failed`;
-    } else if (percentage < 75) {
+    } else if (percentage <= 75) {
         resultEl.classList.add(`Ok`);
         resultTextEl.textContent = `Good`;
     } else {
         resultEl.classList.add(`Great`);
         resultTextEl.textContent = `Really Great Job!`;
     }
+
+    highScoreEl.textContent = saveHighScore(currentTopic, score) ? `New high score!` : ``;
+    showReview();
 }
 
-resetBtn.addEventListener(`click`, () => {
-    currentQuestion = 0;
-    score = 0;
-    timeLeft = 30;
-    timeEl.textContent = timeLeft;
-    questionEl.style.display = `block`;
-    optionsEl.style.display = `flex`;
-    resultEl.style.display = `none`;
-    resetBtn.style.display = `none`;
-    loadQuestion();
+resetBtn.addEventListener(`click`, () => startQuiz(currentTopic));
+menuBtn.addEventListener(`click`, showTopics);
+const defaultSettings = { dark: false, accent: `#007bff`, font: `'times new roman', sans-serif`, size: `1` };
+let settings = { ...defaultSettings };
+
+function applySettings() {
+    document.body.classList.toggle(`dark-mode`, settings.dark);
+    const root = document.documentElement.style;
+    root.setProperty(`--primary`, settings.accent);
+    root.setProperty(`--font`, settings.font);
+    root.setProperty(`--scale`, settings.size);
+    darkToggle.checked = settings.dark;
+    accentInput.value = settings.accent;
+    fontSelect.value = settings.font;
+    sizeSelect.value = settings.size;
+}
+
+function saveSettings() {
+    try {
+        localStorage.setItem(`quizSettings`, JSON.stringify(settings));
+    } catch (e) {}
+    applySettings();
+}
+
+function loadSettings() {
+    try {
+        settings = { ...defaultSettings, ...JSON.parse(localStorage.getItem(`quizSettings`)) };
+    } catch (e) {}
+    applySettings();
+}
+
+function bindSetting(element, key, event, prop) {
+    element.addEventListener(event, () => {
+        settings[key] = element[prop];
+        saveSettings();
+    });
+}
+bindSetting(darkToggle, `dark`, `change`, `checked`);
+bindSetting(accentInput, `accent`, `input`, `value`);
+bindSetting(fontSelect, `font`, `change`, `value`);
+bindSetting(sizeSelect, `size`, `change`, `value`);
+customizeBtn.addEventListener(`click`, () => panelEl.hidden = !panelEl.hidden);
+customResetBtn.addEventListener(`click`, () => {
+    settings = { ...defaultSettings };
+    saveSettings();
 });
 
-themebtn.addEventListener(`click`, () => {
-    const isDarkMode = document.body.classList.toggle(`dark-mode`);
-    themebtn.textContent = isDarkMode ? `Light Mode` : `Dark Mode`;
-});
-
-loadQuestion();
+loadSettings();
+showTopics();
