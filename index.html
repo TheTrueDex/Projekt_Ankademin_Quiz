@@ -10,12 +10,12 @@
 <body>
     <div class="quiz">
         <button class="customize-btn">Customize</button>
-        <div class="customization-panel" hidden>
+        <div class="customize-panel" hidden>
             <label>Dark mode <input type="checkbox" id="dark-toggle"></label>
 
-            <label>Accent Color <input type="color" id="accent-color" value="#007bff"></label>
+            <label>Accent color <input type="color" id="accent-color" value="#007bff"></label>
 
-            <label>Fonts
+            <label>Font
                 <select id="font-select">
                     <option value="'times new roman', sans-serif">Times New Roman</option>
                     <option value="Arial, sans-serif">Arial</option>
@@ -26,14 +26,13 @@
                 </select>
             </label>
 
-            <label> Text Size
-                <select id="text-size">
+            <label>Text size
+                <select id="size-select">
                     <option value="0.9">Small</option>
-                    <option value="1" selected>Medium</option>
-                    <option value="1.2">Large</option>
+                    <option value="1">Medium</option>
+                    <option value="1.25">Large</option>
                 </select>
             </label>
-
             <button class="custom-reset">Reset to default</button>
         </div>
 
@@ -60,6 +59,5 @@
             <button class="menu-btn">Change Quiz</button>
         </div>
     </div>
-    
 </body>
 </html>
