@@ -1,4 +1,3 @@
-// helpers that build the questions, so the answer options aren't repeated for every question
 const tf = (question, answer) => ({ question, type: `tf`, options: [`True`, `False`], answer: [answer] });
 const mc = (question, options, answer) => ({ question, type: `mc`, options, answer: [answer] });
 const multi = (question, options, answer) => ({ question, type: `multi`, options, answer });
@@ -92,22 +91,26 @@ function getHighScores() {
 
 function saveHighScore(topic, value) {
     const scores = getHighScores();
+
     if (value <= (scores[topic] || 0)) return false;
     scores[topic] = value;
     try {
         localStorage.setItem(`quizHighScores`, JSON.stringify(scores));
     } catch (e) {}
+
     return true;
 }
 
 function showTopics() {
     const scores = getHighScores();
     topicListEl.innerHTML = "";
+
     Object.keys(quizTopics).forEach(topic => {
         const best = scores[topic] === undefined
             ? `no score yet`
             : `best: ${scores[topic]} / ${quizTopics[topic].length}`;
         const button = document.createElement(`button`);
+
         button.classList.add(`option`);
         button.textContent = `${topic} (${best})`;
         button.onclick = () => startQuiz(topic);
@@ -124,6 +127,7 @@ function startQuiz(topic) {
     score = 0;
     results = [];
     totalEl.textContent = quizData.length;
+
     showScreen(gameEl);
     loadQuestion();
 }
@@ -154,13 +158,16 @@ function loadQuestion() {
         endQuiz();
         return;
     }
+
     clearInterval(timerInterval);
     timeLeft = 30;
     timeEl.textContent = timeLeft;
     startTimer();
+
     feedbackEl.textContent = "";
     feedbackEl.className = `feedback`;
     nextBtn.hidden = true;
+
     const currentQuiz = quizData[currentQuestion];
     const isMulti = currentQuiz.type === `multi`;
     submitBtn.hidden = !isMulti;
@@ -187,7 +194,9 @@ function cheackAnswer(selected) {
         feedbackEl.textContent = `${prefix} The correct answer is: ${correctAnswer.join(`, `)}`;
         feedbackEl.className = `feedback bad`;
     }
+
     results.push({ question: currentQuiz.question, selected, correctAnswer, isCorrect });
+
     optionsEl.querySelectorAll(`.option`).forEach(element => {
         element.classList.add(`locked`);
         (element.querySelector(`input`) || element).disabled = true;
@@ -197,6 +206,7 @@ function cheackAnswer(selected) {
             element.classList.add(`wrong`);
         }
     });
+
     const isLast = currentQuestion === quizData.length - 1;
     nextBtn.textContent = isLast ? `See Results` : `Next Question`;
     submitBtn.hidden = true;
@@ -239,6 +249,7 @@ function endQuiz() {
     showScreen(resultEl);
     scoreEl.textContent = score;
     const percentage = (score / quizData.length) * 100;
+
     resultEl.classList.remove(`fail`, `Ok`, `Great`);
     if (percentage < 50) {
         resultEl.classList.add(`fail`);
@@ -257,15 +268,18 @@ function endQuiz() {
 
 resetBtn.addEventListener(`click`, () => startQuiz(currentTopic));
 menuBtn.addEventListener(`click`, showTopics);
+
 const defaultSettings = { dark: false, accent: `#007bff`, font: `'times new roman', sans-serif`, size: `1` };
 let settings = { ...defaultSettings };
 
 function applySettings() {
     document.body.classList.toggle(`dark-mode`, settings.dark);
     const root = document.documentElement.style;
+
     root.setProperty(`--primary`, settings.accent);
     root.setProperty(`--font`, settings.font);
     root.setProperty(`--scale`, settings.size);
+
     darkToggle.checked = settings.dark;
     accentInput.value = settings.accent;
     fontSelect.value = settings.font;
@@ -292,10 +306,12 @@ function bindSetting(element, key, event, prop) {
         saveSettings();
     });
 }
+
 bindSetting(darkToggle, `dark`, `change`, `checked`);
 bindSetting(accentInput, `accent`, `input`, `value`);
 bindSetting(fontSelect, `font`, `change`, `value`);
 bindSetting(sizeSelect, `size`, `change`, `value`);
+
 customizeBtn.addEventListener(`click`, () => panelEl.hidden = !panelEl.hidden);
 customResetBtn.addEventListener(`click`, () => {
     settings = { ...defaultSettings };
