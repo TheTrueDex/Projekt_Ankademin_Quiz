@@ -171,6 +171,7 @@ function loadQuestion() {
     const currentQuiz = quizData[currentQuestion];
     const isMulti = currentQuiz.type === `multi`;
     submitBtn.hidden = !isMulti;
+    
     questionEl.textContent = isMulti
         ? `${currentQuiz.question} (select all that apply)`
         : currentQuiz.question;
@@ -235,9 +236,9 @@ function showReview() {
         const item = document.createElement(`li`);
         item.classList.add(result.isCorrect ? `right` : `incorrect`);
         const yourAnswer = result.selected.length ? result.selected.join(`, `) : `no answer`;
-        let text = `${result.isCorrect ? `✔` : `✘`} ${result.question}\nYour answer: ${yourAnswer}`;
+        let text = `${result.isCorrect ? `✔` : `✘`} ${result.question} Your answer: ${yourAnswer}`;
         if (!result.isCorrect) {
-            text += `\nCorrect answer: ${result.correctAnswer.join(`, `)}`;
+            text += `Correct answer: ${result.correctAnswer.join(`, `)}`;
         }
         item.textContent = text;
         reviewEl.appendChild(item);
