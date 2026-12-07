@@ -3,6 +3,8 @@
 Making a quiz and testing new stuff while doing it.
 Note - not everthing will be work on
 
+With this quiz I got to create a customizable setting tab that allows players to change the font, accent color, switch between light and dark plus changing the size of the screen. Also some things I have learned and will take with me are JSON and how to save and use data, how to make a color picker and more.
+
 Game modes
 - True and False
 - Timed modes
