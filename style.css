@@ -124,7 +124,7 @@ h1 {
     width: 0;
     background: var(--primary);
     border-radius: 5px;
-    transition: var(--transition);
+    transition: width var(--transition);
 }
 
 .timer {
