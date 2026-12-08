@@ -72,6 +72,6 @@ const quizTopics = {
         mc(`Which leg armor in DS3 gives the least poise?`, [`Loincloth`, `Skirt of Prayer`, `Grave Warden Skirt`, `Antiquated Skirt`], `Skirt of Prayer`),
         mc(`Who was the lead writer of Elden Ring?`, [`George R. R. Martin`, `Hidtaka Miyazaki`, `Hironobu Sakaguchi`, `Shigesato Itoi d`], `George R. R. Martin`),
         mc(`What is the name of the mount you receive from Melina?`, [`Roach`, `Torrent`, `Specter`, `Whirlwind`], `Torrent`),
-        mc(`WWhat is the term for the starting class you choose at the start of the game?`, [`Lineage`, `Class`, `Origin`, `Archetype`], `Origin`),
+        mc(`What is the term for the starting class you choose at the start of the game?`, [`Lineage`, `Class`, `Origin`, `Archetype`], `Origin`),
     ],
 };
