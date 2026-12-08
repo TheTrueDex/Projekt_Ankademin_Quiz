@@ -61,5 +61,17 @@ const quizTopics = {
         multi(`Which of these are Hayao Miyazaki films?`, [`Howl's Moving Castle`, `Castle in the Sky`, `Grave of the Fireflies`, `Ponyo`], [`Howl's Moving Castle`, `Castle in the Sky`, `Ponyo`]),
     ],
 
-    //topic: [],
+    SoulsLike: [
+        tf(`Radahn's gravity magic was solely learned from a scroll found in Caelid's swamp.`, `False`),
+        tf(`Malenia's Scarlet Rot is actually a failed attempt to recreate the Erdtree's golden sap.`, `False`),
+        tf(`The Elden Ring was already shattered before the game begins?`, `True`),
+        mc(`How many classes can you select from in DS1?`, [`8`, `12`, `6`, `10`], `10`),
+        mc(`Which shield was not one of the four winners of the DS1 Shield Design Contest?`, [`Dragon Crest Shield`, `Bloodshield`, `Black Iron Greatshield`, `Sanctus`], `Dragon Crest Shield`),
+        mc(`Which Old Firekeeper will give you Human Effigies once you obtain the King's Ring in DS2?`, [`Strowen`, `Griant`, `Milibeth`, `Morrel`], `Strowen`),
+        mc(`How many chests in DS3 are actually Mimics?`, [`10`, `50`, `2`, `13`], `13`),
+        mc(`Which leg armor in DS3 gives the least poise?`, [`Loincloth`, `Skirt of Prayer`, `Grave Warden Skirt`, `Antiquated Skirt`], `Skirt of Prayer`),
+        mc(`Who was the lead writer of Elden Ring?`, [`George R. R. Martin`, `Hidtaka Miyazaki`, `Hironobu Sakaguchi`, `Shigesato Itoi d`], `George R. R. Martin`),
+        mc(`What is the name of the mount you receive from Melina?`, [`Roach`, `Torrent`, `Specter`, `Whirlwind`], `Torrent`),
+        mc(`WWhat is the term for the starting class you choose at the start of the game?`, [`Lineage`, `Class`, `Origin`, `Archetype`], `Origin`),
+    ],
 };
