@@ -11,6 +11,8 @@ const scoreEl = document.getElementById(`score`);
 const totalEl = document.getElementById(`total`);
 const startEl = document.querySelector(`.start`);
 const gameEl = document.querySelector(`.game`);
+const progressTextEl = document.querySelector(`.progress-text`);
+const progressFillEl = document.querySelector(`.progress-fill`);
 const topicListEl = document.querySelector(`.topic-list`);
 const questionEl = document.querySelector(`.question`);
 const optionsEl = document.querySelector(`.game .options`);
@@ -131,10 +133,14 @@ function loadQuestion() {
     feedbackEl.className = `feedback`;
     nextBtn.hidden = true;
 
+    const left = quizData.length - currentQuestion - 1;
+    progressTextEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length} · ${left} left`;
+    progressFillEl.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+
     const currentQuiz = quizData[currentQuestion];
     const isMulti = currentQuiz.type === `multi`;
     submitBtn.hidden = !isMulti;
-    
+
     questionEl.textContent = isMulti
         ? `${currentQuiz.question} (select all that apply)`
         : currentQuiz.question;
@@ -143,6 +149,7 @@ function loadQuestion() {
         optionsEl.appendChild(createOption(option, isMulti));
     });
 }
+
 function cheackAnswer(selected) {
     clearInterval(timerInterval);
     const currentQuiz = quizData[currentQuestion];
