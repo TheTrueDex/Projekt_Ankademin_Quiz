@@ -25,6 +25,7 @@ const highScoreEl = document.querySelector(`.high-score`);
 const reviewEl = document.querySelector(`.review`);
 const resetBtn = document.querySelector(`.reset-btn`);
 const menuBtn = document.querySelector(`.menu-btn`);
+
 const customizeBtn = document.querySelector(`.customize-btn`);
 const panelEl = document.querySelector(`.customize-panel`);
 const darkToggle = document.getElementById(`dark-toggle`);
