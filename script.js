@@ -63,6 +63,21 @@ function getSelected() {
     return [...optionsEl.querySelectorAll(`input:checked`)].map(input => input.value);
 }
 
+/* function showMedia(media) {
+    mediaEl.innerHTML = "";
+    if (!media) return;
+
+    const isImage = media.type === `image`;
+    const element = document.createElement(isImage ? `img` : `audio`);
+    element.src = media.src;
+    if (isImage) {
+        element.alt = media.alt || ``;
+    } else {
+        element.controls = true;
+    }
+    mediaEl.appendChild(element);
+} */
+
 function loadQuestion() {
     if (currentQuestion >= quizData.length) {
         endQuiz();
@@ -97,6 +112,7 @@ function loadQuestion() {
 
 function cheackAnswer(selected) {
     clearInterval(timerInterval);
+    //mediaEl.querySelector(`audio`)?.pause();
     const currentQuiz = quizData[currentQuestion];
     const correctAnswer = currentQuiz.answer;
     const isCorrect = selected.length === correctAnswer.length

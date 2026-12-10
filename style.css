@@ -137,6 +137,20 @@ h1 {
     margin-bottom: 20px;
 }
 
+/* .media {
+    margin-bottom: 20px;
+}
+
+.media img {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 8px;
+}
+
+.media audio {
+    width: 100%;
+} */
+
 .options {
     display: flex;
     flex-direction: column;

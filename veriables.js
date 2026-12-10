@@ -15,6 +15,7 @@ const progressTextEl = document.querySelector(`.progress-text`);
 const progressFillEl = document.querySelector(`.progress-fill`);
 const topicListEl = document.querySelector(`.topic-list`);
 const questionEl = document.querySelector(`.question`);
+//const mediaEl = document.querySelector(`.media`);
 const optionsEl = document.querySelector(`.game .options`);
 const feedbackEl = document.querySelector(`.feedback`);
 const submitBtn = document.querySelector(`.submit-btn`);
