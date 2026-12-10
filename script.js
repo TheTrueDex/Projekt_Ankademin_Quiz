@@ -94,7 +94,7 @@ function loadQuestion() {
     nextBtn.hidden = true;
 
     const left = quizData.length - currentQuestion - 1;
-    progressTextEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length} · ${left} left`;
+    progressTextEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length}, ${left} left`;
     progressFillEl.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
 
     const currentQuiz = quizData[currentQuestion];

@@ -1,9 +1,3 @@
-const tf = (question, answer) => ({ question, type: `tf`, options: [`True`, `False`], answer: [answer] });
-const mc = (question, options, answer) => ({ question, type: `mc`, options, answer: [answer] });
-const multi = (question, options, answer) => ({ question, type: `multi`, options, answer });
-//const withImage = (question, src, alt) => ({ ...question, media: { type: `image`, src, alt } });
-//const withAudio = (question, src) => ({ ...question, media: { type: `audio`, src } });
-
 const quizTopics = {
     Movies: [
         tf(`In The Matrix, Neo takes the red pill.`, `True`),
@@ -18,6 +12,17 @@ const quizTopics = {
         multi(`Which of these films were directed by Christopher Nolan?`, [`Interstellar`, `Gladiator`, `The Dark Knight`, `Inception`], [`Interstellar`, `The Dark Knight`, `Inception`]),
         multi(`Which of these are Star Wars films?`, [`Return of the Jedi`, `Blade Runner`, `The Empire Strikes Back`, `Alien`], [`Return of the Jedi`, `The Empire Strikes Back`]),
         multi(`Which of these won the Academy Award for Best Picture?`, [`The Godfather`, `Inception`, `Forrest Gump`, `Titanic`], [`The Godfather`, `Forrest Gump`, `Titanic`]),
+
+        /* withImage(
+            mc(`Which movie is this scene from?`, [`The Matrix`, `Inception`, `Tron`, `Blade Runner`], `The Matrix`),
+            `Insert Image`,
+            `A man in a black coat in front of falling green code`
+        ),
+        withAudio(
+            mc(`Which movie does this theme belong to?`, [`Jaws`, `Star Wars`, `Jurassic Park`, `E.T.`], `Jaws`),
+            `Insert sound`
+        ),
+        */
     ],
 
     Geography: [
