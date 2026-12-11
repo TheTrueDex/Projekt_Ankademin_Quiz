@@ -11,18 +11,25 @@ function shuffle(array) {
     return copy;
 }
 
+const levels = [`easy`, `medium`, `hard`];
+
+function getQuestions(topic, difficulty) {
+    return quizTopics[topic].filter(question =>
+        levels.indexOf(question.difficulty || `medium`) <= levels.indexOf(difficulty));
+}
+
 function showTopics() {
     const scores = getHighScores();
     topicListEl.innerHTML = "";
 
     Object.keys(quizTopics).forEach(topic => {
-        const best = scores[topic] === undefined
-            ? `no score yet`
-            : `best: ${scores[topic]} / ${quizTopics[topic].length}`;
+        const count = getQuestions(topic, currentDifficulty).length;
+        const saved = scores[`${topic}-${currentDifficulty}`];
+        const best = saved === undefined ? `no score yet` : `best: ${saved} / ${count}`;
         const button = document.createElement(`button`);
-
         button.classList.add(`option`);
-        button.textContent = `${topic} (${best})`;
+        button.textContent = count ? `${topic} (${best})` : `${topic} (no questions yet)`;
+        button.disabled = count === 0;
         button.onclick = () => startQuiz(topic);
         topicListEl.appendChild(button);
     });
@@ -32,7 +39,7 @@ function showTopics() {
 
 function startQuiz(topic) {
     currentTopic = topic;
-    quizData = shuffle(quizTopics[topic]);
+    quizData = shuffle(getQuestions(topic, currentDifficulty));
     currentQuestion = 0;
     score = 0;
     results = [];
@@ -85,7 +92,7 @@ function loadQuestion() {
     }
 
     clearInterval(timerInterval);
-    timeLeft = 30;
+    timeLeft = difficultySettings[currentDifficulty].time;
     timeEl.textContent = timeLeft;
     startTimer();
 
@@ -194,11 +201,19 @@ function endQuiz() {
         resultTextEl.textContent = `Really Great Job!`;
     }
 
-    highScoreEl.textContent = saveHighScore(currentTopic, score) ? `New high score!` : ``;
+    highScoreEl.textContent = saveHighScore(`${currentTopic}-${currentDifficulty}`, score) ? `New high score!` : ``;
     showReview();
 }
 
 resetBtn.addEventListener(`click`, () => startQuiz(currentTopic));
 menuBtn.addEventListener(`click`, showTopics);
+
+difficultyBtns.forEach(button => {
+    button.addEventListener(`click`, () => {
+        currentDifficulty = button.dataset.level;
+        difficultyBtns.forEach(other => other.classList.toggle(`active`, other === button));
+        showTopics();
+     });
+});
 
 showTopics();
