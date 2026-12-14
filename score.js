@@ -6,11 +6,11 @@ function getHighScores() {
     }
 }
 
-function saveHighScore(topic, value) {
+function saveHighScore(key, value) {
     const scores = getHighScores();
 
-    if (value <= (scores[topic] || 0)) return false;
-    scores[topic] = value;
+    if (value <= (scores[key] || 0)) return false;
+    scores[key] = value;
     try {
         localStorage.setItem(`quizHighScores`, JSON.stringify(scores));
     } catch (e) {}

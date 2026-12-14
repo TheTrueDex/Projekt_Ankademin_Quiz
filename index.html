@@ -44,13 +44,23 @@
         <div class="start">
             <h1>Choose a quiz</h1>
 
-            <div class="difficulty">
-                <button class="difficulty-btn" data-level="easy">Easy</button>
-                <button class="difficulty-btn active" data-level="medium">Medium</button>
-                <button class="difficulty-btn" data-level="hard">Hard</button>
+            <div class="difficulty-picker">
+                <button class="difficulty-picker-btn" data-level="easy">Easy</button>
+                <button class="difficulty-picker-btn active" data-level="medium">Medium</button>
+                <button class="difficulty-picker-btn" data-level="hard">Hard</button>
             </div>
-            
+
+            <div class="mode-picker">
+                <button class="mode-picker-btn active" data-mode="classic">Classic</button>
+                <button class="mode-picker-btn" data-mode="endless">Endless</button>
+                <button class="mode-picker-btn" data-mode="timeAttack">Time Attack</button>
+                <button class="mode-picker-btn" data-mode="suddenDeath">Sudden Death</button>
+                <button class="mode-picker-btn" data-mode="practice">Practice</button>
+            </div>
+
+            <p class="mode-info"></p>
             <div class="options topic-list"></div>
+
         </div>
         <div class="game" hidden>
             <div class="progress">
@@ -59,7 +69,7 @@
             </div>
             <div class="timer">Time left: <span id="time">30</span> seconds</div>
             <div class="question">Question will appear here</div>
-            <!-- <div class="media"></div> -->
+            <div class="media"></div>
             <div class="options"></div>
             <div class="feedback"></div>
             <button class="submit-btn">Submit Answer</button>

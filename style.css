@@ -53,13 +53,14 @@ h1 {
     margin: 0 0 20px;
 }
 
-.difficulty {
+.difficulty-picker, .mode-picker {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 20px;
 }
 
-.difficulty-btn {
+.difficulty-picker-btn, .mode-picker-btn {
     flex: 1;
     padding: 8px;
     border: 2px solid var(--border-color);
@@ -71,10 +72,16 @@ h1 {
     cursor: pointer;
 }
 
-.difficulty-btn.active {
+.difficulty-picker-btn.active, .mode-picker-btn.active {
     background: var(--primary);
     border-color: var(--primary);
     color: var(--white);
+}
+
+.mode-info {
+    margin: -5px 0 20px;
+    font-size: 16px;
+    opacity: 0.8;
 }
 
 .customize-btn {
@@ -161,7 +168,7 @@ h1 {
     margin-bottom: 20px;
 }
 
-/* .media {
+.media {
     margin-bottom: 20px;
 }
 
@@ -173,7 +180,7 @@ h1 {
 
 .media audio {
     width: 100%;
-} */
+}
 
 .options {
     display: flex;

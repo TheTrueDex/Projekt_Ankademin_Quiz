@@ -18,14 +18,18 @@ function getQuestions(topic, difficulty) {
         levels.indexOf(question.difficulty || `medium`) <= levels.indexOf(difficulty));
 }
 
+const scoreKey = topic => `${topic}-${currentDifficulty}-${currentMode}`;
+
 function showTopics() {
     const scores = getHighScores();
+    const mode = getMode();
+    modeInfoEl.textContent = mode.description;
     topicListEl.innerHTML = "";
 
     Object.keys(quizTopics).forEach(topic => {
         const count = getQuestions(topic, currentDifficulty).length;
-        const saved = scores[`${topic}-${currentDifficulty}`];
-        const best = saved === undefined ? `no score yet` : `best: ${saved} / ${count}`;
+        const saved = scores[scoreKey(topic)];
+        const best = mode.saveScore === false ? `practice` : saved === undefined ? `no score yet` : mode.endless ? `best: ${saved}` : `best: ${saved} / ${count}`;
         const button = document.createElement(`button`);
         button.classList.add(`option`);
         button.textContent = count ? `${topic} (${best})` : `${topic} (no questions yet)`;
@@ -38,14 +42,24 @@ function showTopics() {
 }
 
 function startQuiz(topic) {
+    const mode = getMode();
+    clearInterval(timerInterval);
+    timerEl.hidden = mode.timeType === `none`;
     currentTopic = topic;
     quizData = shuffle(getQuestions(topic, currentDifficulty));
     currentQuestion = 0;
     score = 0;
     results = [];
-    totalEl.textContent = quizData.length;
+    lives = mode.lives;
 
     showScreen(gameEl);
+
+    if (mode.timeType === `total`) {
+        timeLeft = mode.time;
+        timeEl.textContent = timeLeft;
+        startTimer();
+    }
+
     loadQuestion();
 }
 
@@ -70,7 +84,7 @@ function getSelected() {
     return [...optionsEl.querySelectorAll(`input:checked`)].map(input => input.value);
 }
 
-/* function showMedia(media) {
+function showMedia(media) {
     mediaEl.innerHTML = "";
     if (!media) return;
 
@@ -83,28 +97,49 @@ function getSelected() {
         element.controls = true;
     }
     mediaEl.appendChild(element);
-} */
+}
 
-function loadQuestion() {
-    if (currentQuestion >= quizData.length) {
-        endQuiz();
+function updateProgress() {
+    const mode = getMode();
+    progressBarEl.hidden = mode.endless;
+
+    if (mode.endless) {
+        const hearts = mode.lives === Infinity ? `` : `${`❤️`.repeat(lives)}`;
+        progressTextEl.textContent = `Question ${results.length + 1}${hearts}`;
         return;
     }
 
-    clearInterval(timerInterval);
-    timeLeft = difficultySettings[currentDifficulty].time;
-    timeEl.textContent = timeLeft;
-    startTimer();
+    const left = quizData.length - currentQuestion - 1;
+    progressTextEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length} ${left} left`;
+    progressFillEl.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+}
+
+function loadQuestion() {
+    const mode = getMode();
+    if (currentQuestion >= quizData.length) {
+        if (!mode.endless) {
+            endQuiz();
+            return;
+        }
+        quizData = shuffle(getQuestions(currentTopic, currentDifficulty));
+        currentQuestion = 0;
+    }
+
+    if (mode.timeType === `question`) {
+        clearInterval(timerInterval);
+        timeLeft = difficultySettings[currentDifficulty].time;
+        timeEl.textContent = timeLeft;
+        startTimer();
+    }
 
     feedbackEl.textContent = "";
     feedbackEl.className = `feedback`;
     nextBtn.hidden = true;
 
-    const left = quizData.length - currentQuestion - 1;
-    progressTextEl.textContent = `Question ${currentQuestion + 1} of ${quizData.length}, ${left} left`;
-    progressFillEl.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+    updateProgress();
 
     const currentQuiz = quizData[currentQuestion];
+    showMedia(currentQuiz.media);
     const isMulti = currentQuiz.type === `multi`;
     submitBtn.hidden = !isMulti;
 
@@ -112,23 +147,28 @@ function loadQuestion() {
         ? `${currentQuiz.question} (select all that apply)`
         : currentQuiz.question;
     optionsEl.innerHTML = "";
+
     currentQuiz.options.forEach(option => {
         optionsEl.appendChild(createOption(option, isMulti));
     });
 }
 
+
 function cheackAnswer(selected) {
-    clearInterval(timerInterval);
-    //mediaEl.querySelector(`audio`)?.pause();
+    const mode = getMode();
+    if (mode.timeType === `question`) clearInterval(timerInterval);
+    mediaEl.querySelector(`audio`)?.pause();
     const currentQuiz = quizData[currentQuestion];
     const correctAnswer = currentQuiz.answer;
     const isCorrect = selected.length === correctAnswer.length
         && selected.every(item => correctAnswer.includes(item));
+
     if (isCorrect) {
         score++;
         feedbackEl.textContent = "Correct!";
         feedbackEl.className = `feedback good`;
     } else {
+        lives--;
         const prefix = selected.length ? `Wrong!` : `No answer!`;
         feedbackEl.textContent = `${prefix} The correct answer is: ${correctAnswer.join(`, `)}`;
         feedbackEl.className = `feedback bad`;
@@ -146,37 +186,56 @@ function cheackAnswer(selected) {
         }
     });
 
-    const isLast = currentQuestion === quizData.length - 1;
-    nextBtn.textContent = isLast ? `See Results` : `Next Question`;
+    const gameOver = lives <= 0;
+    const isLast = !mode.endless && currentQuestion === quizData.length - 1;
+    nextBtn.textContent = isLast || gameOver ? `See Results` : `Next Question`;
     submitBtn.hidden = true;
-    nextBtn.hidden = false;
+
+    if (mode.timeType === `total`) {
+        setTimeout(nextQuestion, 600);
+    } else {
+        nextBtn.hidden = false;
+    }
+}
+
+function nextQuestion() {
+    if (gameEl.hidden) return;
+    if (lives <= 0) {
+        endQuiz();
+        return;
+    }
+    currentQuestion++;
+    loadQuestion();
 }
 
 submitBtn.addEventListener(`click`, () => cheackAnswer(getSelected()));
-nextBtn.addEventListener(`click`, () => {
-    currentQuestion++;
-    loadQuestion();
-});
+nextBtn.addEventListener(`click`, nextQuestion);
 
 function startTimer() {
     timerInterval = setInterval(() => {
         timeLeft--;
         timeEl.textContent = timeLeft;
         if (timeLeft <= 0) {
-            cheackAnswer(getSelected());
+            if (getMode().timeType === `total`) {
+                endQuiz();
+            } else {
+                cheackAnswer(getSelected());
+            } 
         }
     }, 1000);
 }
 
 function showReview() {
     reviewEl.innerHTML = "";
+
     results.forEach(result => {
         const item = document.createElement(`li`);
         item.classList.add(result.isCorrect ? `right` : `incorrect`);
+
         const yourAnswer = result.selected.length ? result.selected.join(`, `) : `no answer`;
-        let text = `${result.isCorrect ? `✔` : `✘`} ${result.question} Your answer: ${yourAnswer}`;
+        let text = `${result.isCorrect ? `✔` : `✘`} ${result.question}\nYour answer: ${yourAnswer}`;
         if (!result.isCorrect) {
-            text += `Correct answer: ${result.correctAnswer.join(`, `)}`;
+            text += `\nCorrect answer: ${result.correctAnswer.join(`, `)}`;
         }
         item.textContent = text;
         reviewEl.appendChild(item);
@@ -187,7 +246,9 @@ function endQuiz() {
     clearInterval(timerInterval);
     showScreen(resultEl);
     scoreEl.textContent = score;
-    const percentage = (score / quizData.length) * 100;
+    const answered = results.length;
+    totalEl.textContent = answered;
+    const percentage = answered ? (score / answered) * 100 : 0;
 
     resultEl.classList.remove(`fail`, `Ok`, `Great`);
     if (percentage < 50) {
@@ -201,19 +262,29 @@ function endQuiz() {
         resultTextEl.textContent = `Really Great Job!`;
     }
 
-    highScoreEl.textContent = saveHighScore(`${currentTopic}-${currentDifficulty}`, score) ? `New high score!` : ``;
+    if (getMode().saveScore === false) {
+        highScoreEl.textContent = `Practice: score not saved`;
+    } else {
+        highScoreEl.textContent = saveHighScore(scoreKey(currentTopic), score) ? `New high score!` : ``;
+    }
     showReview();
 }
 
 resetBtn.addEventListener(`click`, () => startQuiz(currentTopic));
 menuBtn.addEventListener(`click`, showTopics);
 
-difficultyBtns.forEach(button => {
-    button.addEventListener(`click`, () => {
-        currentDifficulty = button.dataset.level;
-        difficultyBtns.forEach(other => other.classList.toggle(`active`, other === button));
-        showTopics();
-     });
-});
+function bindPicker(selector, dataKey, onPick) {
+    const buttons = document.querySelectorAll(selector);
+    buttons.forEach(button => {
+        button.addEventListener(`click`, () => {
+            buttons.forEach(other => other.classList.toggle(`active`, other === button));
+            onPick(button.dataset[dataKey]);
+            showTopics();
+        });
+    });
+}
+
+bindPicker(`.difficulty-picker-btn`, `level`, level => currentDifficulty = level);
+bindPicker(`.mode-picker-btn`, `mode`, mode => currentMode = mode);
 
 showTopics();
