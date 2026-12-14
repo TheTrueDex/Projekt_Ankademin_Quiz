@@ -24,6 +24,10 @@ const gameModes = {
         timeType: `question`, lives: 3, endless: true,
         description: `Questions keep coming. You have 3 lives.`,
     },
+    timeAttack: {
+        timeType: `total`, time: 60, lives: Infinity, endless: true,
+        description: `Answer as many as you can in 60 seconds.`,
+    },
     suddenDeath: {
         timeType: `question`, lives: 1, endless: true,
         description: `One wrong answer and it's over. How long can you last?`,
