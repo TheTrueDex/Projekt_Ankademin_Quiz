@@ -6,11 +6,13 @@ let results = [];
 let timeLeft = 30;
 let timerInterval;
 let lives = 0;
+let streak = 0;
+let bestStreak = 0;
 
 const difficultySettings = {
-    easy: { time: 45 },
-    medium: { time: 30 },
-    hard: { time: 15 },
+    easy: { time: 45, streak: 3 },
+    medium: { time: 30, streak: 5 },
+    hard: { time: 15, streak: 7 },
 };
 
 let currentDifficulty = `medium`;
@@ -22,7 +24,8 @@ const gameModes = {
     },
     endless: {
         timeType: `question`, lives: 3, endless: true,
-        description: `Questions keep coming. You have 3 lives.`,
+        streakBonus: {multiplier: 1, maxLives: 5},
+        description: `Questions keep coming. You start with 3 lives, and a streak of correct answers gives you a new one (max 5).`,
     },
     timeAttack: {
         timeType: `total`, time: 60, lives: Infinity, endless: true,
@@ -30,7 +33,8 @@ const gameModes = {
     },
     suddenDeath: {
         timeType: `question`, lives: 1, endless: true,
-        description: `One wrong answer and it's over. How long can you last?`,
+        streakBonus: { multiplier: 2, maxLives: 2 },
+        description: `One wrong answer and it's over. A very long streak earns a second life.`,
     },
     practice: {
         timeType: `none`, lives: Infinity, endless: false, saveScore: false,
@@ -61,6 +65,7 @@ const nextBtn = document.querySelector(`.next-btn`);
 const resultEl = document.querySelector(`.result`);
 const resultTextEl = document.querySelector(`.result-text`);
 const highScoreEl = document.querySelector(`.high-score`);
+const bestStreakEl = document.querySelector(`.best-streak`);
 const reviewEl = document.querySelector(`.review`);
 const resetBtn = document.querySelector(`.reset-btn`);
 const menuBtn = document.querySelector(`.menu-btn`);

@@ -266,6 +266,11 @@ h1 {
     font-weight: var(--font-weight-bold);
 }
 
+.beat-streak {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
 .review {
     list-style: none;
     padding: 0;

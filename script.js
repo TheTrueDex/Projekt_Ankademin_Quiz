@@ -18,12 +18,18 @@ function getQuestions(topic, difficulty) {
         levels.indexOf(question.difficulty || `medium`) <= levels.indexOf(difficulty));
 }
 
+function getStreakGoal() {
+    const bonus = getMode().streakBonus;
+    return bonus ? difficultySettings[currentDifficulty].streak * bonus.multiplier : 0;
+}
+
 const scoreKey = topic => `${topic}-${currentDifficulty}-${currentMode}`;
 
 function showTopics() {
     const scores = getHighScores();
     const mode = getMode();
-    modeInfoEl.textContent = mode.description;
+    const goal = getStreakGoal();
+    modeInfoEl.textContent = goal ? `${mode.description} Streak goal: ${goal}.` : mode.description;
     topicListEl.innerHTML = "";
 
     Object.keys(quizTopics).forEach(topic => {
@@ -51,6 +57,8 @@ function startQuiz(topic) {
     score = 0;
     results = [];
     lives = mode.lives;
+    streak = 0;
+    bestStreak = 0;
 
     showScreen(gameEl);
 
@@ -106,6 +114,9 @@ function updateProgress() {
     if (mode.endless) {
         const hearts = mode.lives === Infinity ? `` : `${`❤️`.repeat(lives)}`;
         progressTextEl.textContent = `Question ${results.length + 1}${hearts}`;
+        const goal = getStreakGoal();
+        const streakText = goal ? ` 🔥 ${streak % goal}/${goal}` : ``;
+        progressTextEl.textContent = `Question ${results.length + 1}${hearts}${streakText}`;
         return;
     }
 
@@ -153,7 +164,6 @@ function loadQuestion() {
     });
 }
 
-
 function cheackAnswer(selected) {
     const mode = getMode();
     if (mode.timeType === `question`) clearInterval(timerInterval);
@@ -162,13 +172,21 @@ function cheackAnswer(selected) {
     const correctAnswer = currentQuiz.answer;
     const isCorrect = selected.length === correctAnswer.length
         && selected.every(item => correctAnswer.includes(item));
+    const streakGoal = getStreakGoal();
 
     if (isCorrect) {
         score++;
+        streak++;
+        bestStreak = Math.max(bestStreak, streak);
+        const bonusLife = streakGoal
+            && streak % streakGoal === 0
+            && lives < mode.streakBonus.maxLives;
+        if (bonusLife) lives++;
         feedbackEl.textContent = "Correct!";
         feedbackEl.className = `feedback good`;
     } else {
         lives--;
+        streak = 0;
         const prefix = selected.length ? `Wrong!` : `No answer!`;
         feedbackEl.textContent = `${prefix} The correct answer is: ${correctAnswer.join(`, `)}`;
         feedbackEl.className = `feedback bad`;
@@ -267,6 +285,7 @@ function endQuiz() {
     } else {
         highScoreEl.textContent = saveHighScore(scoreKey(currentTopic), score) ? `New high score!` : ``;
     }
+    bestStreakEl.textContent = `Best streak: ${bestStreak} 🔥`;
     showReview();
 }
 
