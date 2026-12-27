@@ -14,7 +14,30 @@
 </head>
 <body>
     <div class="quiz">
-        <button class="customize-btn">⚙ Customize</button>
+        <div class="header">
+            <div class="profile">
+                <button class="profile-btn">
+                    <span class="avatar"></span>
+                    <span class="profile-text">
+                        <span class="profile-name"></span>
+                        <span class="profile-level"></span>
+                    </span>
+                    <span class="drop-down" aria-hidden="true">▾</span>
+                </button>
+
+                <div class="profile-menu" hidden>
+                    <div class="profile-list"></div>
+                    <div class="profile-actions">
+                        <button class="menu-item add-profile-btn">Add profile</button>
+                        <button class="menu-item stats-btn">View stats</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="customize-btn">⚙ Customize</button>
+
+        </div>
+
         <div class="customize-panel" hidden>
             <label>Dark mode <input type="checkbox" id="dark-toggle"></label>
             
@@ -84,6 +107,21 @@
             <ul class="review"></ul>
             <button class="reset-btn">Restart Quiz</button>
             <button class="menu-btn">Change Quiz</button>
+        </div>
+
+        <div class="stats" hidden>
+            <h1 id="stats-name"></h1>
+
+            <div class="stats-level"></div>
+            <div class="xp-bar"><div class="xp-fill"></div></div>
+            <div class="stat-grid"></div>
+
+            <h3>Best scores</h3>
+
+            <ul class="stats-scores"></ul>
+            <button class="back-btn">Back</button>
+            <button class="rename-profile-btn">Rename profile</button>
+            <button class="delete-profile-btn">Delete profile</button>
         </div>
     </div>
 </body>
