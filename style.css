@@ -53,6 +53,76 @@ h1 {
     margin: 0 0 20px;
 }
 
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.profile {
+    position: relative;
+}
+
+.profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--color);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.profile-btn:disabled {
+    cursor: default;
+}
+
+.profile-btn:disabled .drop-down {
+    visibility: hidden;
+}
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.profile-name {
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+}
+
+.profile-level {
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: var(--font-weight-bold);
+}
+
+.avatar-0 { background: color-mix(in srgb, var(--primary) 20%, transparent); color: var(--primary); }
+.avatar-1 { background: color-mix(in srgb, var(--green) 20%, transparent); color: var(--green); }
+.avatar-2 { background: color-mix(in srgb, var(--orange) 20%, transparent); color: var(--orange); }
+.avatar-3 { background: color-mix(in srgb, var(--red) 20%, transparent); color: var(--red); }
+.avatar-guest { background: var(--border-color); color: var(--color); }
+
+
+
 .difficulty-picker, .mode-picker {
     display: flex;
     flex-wrap: wrap;
@@ -85,9 +155,6 @@ h1 {
 }
 
 .customize-btn {
-    display: block;
-    margin-left: auto;
-    margin-bottom: 10px;
     background: transparent;
     color: var(--color);
     border: 2px solid var(--border-color);
@@ -290,7 +357,7 @@ h1 {
 .review li.right { border-left-color: var(--green); }
 .review li.incorrect { border-left-color: var(--red); }
 
-.reset-btn, .next-btn, .submit-btn, .menu-btn {
+.reset-btn, .next-btn, .submit-btn, .menu-btn, .back-btn {
     display: block;
     background-color: var(--primary);
     color: var(--white);
