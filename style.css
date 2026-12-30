@@ -121,6 +121,19 @@ h1 {
 .avatar-3 { background: color-mix(in srgb, var(--red) 20%, transparent); color: var(--red); }
 .avatar-guest { background: var(--border-color); color: var(--color); }
 
+.profile.menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 200px;
+    padding: 6px;
+    background: var(--bg-color);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-align: left;
+    z-index: 10;
+}
 
 
 .difficulty-picker, .mode-picker {
