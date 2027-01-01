@@ -214,6 +214,32 @@ h1 {
     border-bottom: 1px solid var(--border-color);
 }
 
+.rename-profile-btn {
+    display: block;
+    margin: 12px auto 0;
+    padding: 8px 16px;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--color);
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.delete-profile-btn {
+    display: block;
+    margin: 12px auto 0;
+    padding: 8px 16px;
+    background: transparent;
+    border: 2px solid var(--red);
+    border-radius: 8px;
+    color: var(--red);
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
 .difficulty-picker, .mode-picker {
     display: flex;
     flex-wrap: wrap;
