@@ -183,7 +183,36 @@ h1 {
     transition: width var(--transition);
 }
 
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
 
+.stat {
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+}
+
+.stats-scores {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px;
+    text-align: left;
+}
+
+.stats-scores li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
 
 .difficulty-picker, .mode-picker {
     display: flex;
