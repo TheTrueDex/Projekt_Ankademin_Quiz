@@ -161,6 +161,30 @@ h1 {
     background: color-mix(in srgb, var(--color) 10%, transparent);
 }
 
+.menu-item.current::after {
+    content: '✓';
+    margin-left: auto;
+    color: var(--primary);
+}
+
+.xp-bar { 
+    height: 10px;
+    background: var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+}
+
+.xp-fill {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: 5px;
+    transition: width var(--transition);
+}
+
+
+
 .difficulty-picker, .mode-picker {
     display: flex;
     flex-wrap: wrap;
